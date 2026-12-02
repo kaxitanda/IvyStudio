@@ -134,7 +134,7 @@ div.tree td.c { color: #8a776c; white-space: nowrap; }
 <div class="title">
   <img src="images/logo.png" alt="チェキプリ" onerror="this.remove()">
   <h1>VRChat向けワールドギミック<br>『チェキプリ』説明書</h1>
-  <p>ver.1.0　／　更新日：2026年11月14日<!-- 更新のたびに日付を変更 -->　／　Ivy Studio（かぃたんだ）</p>
+  <p>ver.1.1　／　更新日：2026年12月02日<!-- TODO: ver.1.1の公開日 --><!-- 更新のたびに日付を変更 -->　／　Ivy Studio（かぃたんだ）</p>
 </div>
 
 <div class="mokuji">
@@ -156,7 +156,8 @@ div.tree td.c { color: #8a776c; white-space: nowrap; }
 
 <h2 id="hajimeni">1. はじめに</h2>
 <p>この度は「チェキプリ」をお買い上げいただき、誠にありがとうございます。</p>
-<p>本ギミックは、VRChatのワールドに設置する撮影ブースです。付属のカメラで撮影した写真に、QvPenでの落書きや小物を加え、手に取れるチェキとして印刷することができます。撮影から印刷までの結果は、インスタンス内の全員に同期されます。</p>
+<p>本ギミックは、VRChatのワールドに設置する撮影ブースです。付属のカメラで撮影した写真に、QvPenでの落書きや小物を加え、手に取れるチェキとして印刷することができます。撮影から印刷までの結果は、インスタンス内の全員に同期されます。<br>
+1つのワールドに、複数台のブースを設置することもできます。</p>
 <p>ご使用の前に、本説明書と<a href="#kiyaku">利用規約</a>を必ずお読みください。</p>
 
 
@@ -168,7 +169,7 @@ div.tree td.c { color: #8a776c; white-space: nowrap; }
 <!-- ▼ファイル名を記入：zipファイル -->
 <tr><td class="t">ChekiPrint.zip</td><td class="c"></td></tr>
 <!-- ▼ファイル名を記入：unitypackage -->
-<tr><td class="t">├─ ChekiPrint_ver1.0.unitypackage</td><td class="c">本体</td></tr>
+<tr><td class="t">├─ ChekiPrint_ver1.1.unitypackage</td><td class="c">本体</td></tr>
 <!-- ▼ファイル名を記入：BOOTHへのリンクのhtml -->
 <tr><td class="t">├─ 落書きできる！チェキプリ【VRChat向けワールドギミック】 - BOOTH</td><td class="c">BOOTHの商品ページへのリンク</td></tr>
 <!-- ▼ファイル名を記入：説明書へのリンクのhtml -->
@@ -200,7 +201,7 @@ div.tree td.c { color: #8a776c; white-space: nowrap; }
 <tr><td class="t">        ├─ Prefabs</td><td class="c">カラーバリエーション別のPrefab 15個</td></tr>
 <tr><td class="t">        ├─ RenderTextures</td><td class="c">撮影・合成用 4個、チェキ用 10個</td></tr>
 <tr><td class="t">        ├─ Scripts</td><td class="c">UdonSharpスクリプト 10個</td></tr>
-<tr><td class="t">        │   └─ Editor</td><td class="c">チェキ枚数の設定ツール 1個</td></tr>
+<tr><td class="t">        │   └─ Editor</td><td class="c">ブース・チェキ枚数の設定ツール 1個</td></tr>
 <tr><td class="t">        ├─ Shaders</td><td class="c">シェーダー 2個（範囲表示・VRChatカメラ連携）</td></tr>
 <tr><td class="t">        └─ Textures</td><td class="c">筐体のテクスチャ 16個、ゴミ箱のテクスチャ 2個、ロゴ 1個</td></tr>
 </table></div>
@@ -226,6 +227,7 @@ div.tree td.c { color: #8a776c; white-space: nowrap; }
 <p>落書き機能を使用する場合は、QvPenもあわせて導入してください。<br>QvPen：<a href="https://booth.pm/ja/items/1555789" target="_blank">https://booth.pm/ja/items/1555789</a></p>
 <h3>本商品のインポート</h3>
 <p>Unityのメニューから「Assets」→「Import Package」→「Custom Package...」を選択し、ダウンロードしたunitypackageをインポートしてください。</p>
+<p class="kome">※ver.1.0から更新する場合も、同じ手順で上書きインポートしてください。配置済みのブースの設定はそのまま引き継がれます。なお、設定ツールのメニュー名が「ブース・チェキ枚数の設定」に変わっています。</p>
 <div class="shot">
   <img src="images/project-folder.png" alt="インポート後のフォルダ">
 </div>
@@ -266,7 +268,22 @@ div.tree td.c { color: #8a776c; white-space: nowrap; }
 <div class="chui">
   <ul>
     <li>移動する際は <code>ChekiPrint</code> を移動してください。<code>PhotoBox</code> のみを移動すると、カメラやチェキとの位置関係がずれます。</li>
-    <li>1つのワールドに配置できるのは1台までです。</li>
+  </ul>
+</div>
+
+<h3 id="fukusuu">複数台の配置</h3>
+<p>1つのワールドに、複数台のブースを配置できます。2台目以降のブースは、以下の手順で設定してください。</p>
+<ol>
+  <li>2台目以降のブースを、1台目と同じ手順で配置します（色違いのPrefabや、Ctrl＋Dで複製したブースでも構いません）。</li>
+  <li>Unityのメニューから「Tools」→「Ivy Studio」→「ChekiPrint」→「ブース・チェキ枚数の設定」を開きます。</li>
+  <li>シーン内のブースが一覧に表示されていることを確認し、「適用」を押します。</li>
+  <li>完了のメッセージが表示されたら、シーンを保存します。</li>
+</ol>
+<div class="chui">
+  <ul>
+    <li><b>ブースを追加・削除した後は、必ず「適用」を押してください。</b>押さない場合、ブースどうしで写真が混ざったり、VRChatのカメラとの連携が動作しなくなったりします。設定が反映されていない場合は、ツールを開くと警告が表示されます。</li>
+    <li>ブースどうしは、撮影範囲が重ならないように離して配置してください。</li>
+    <li>2台目以降のブースには、写真用のRenderTexture・マテリアルが <code>Assets/IvyStudio/ChekiPrint_Generated</code> に作成されます。このフォルダは削除しないでください。ブースを削除した場合、そのブース用のフォルダは残るため、不要であれば手動で削除してください。</li>
   </ul>
 </div>
 
@@ -328,18 +345,18 @@ div.tree td.c { color: #8a776c; white-space: nowrap; }
 <p>ゴミ箱は <code>PhotoBox</code> &gt; <code>ChekiTrash</code> &gt; <code>TrashBox</code> 内の Box・Lid です。</p>
 
 <h3>チェキの枚数の変更</h3>
-<p>同時に存在できるチェキの枚数（初期設定：10枚）は変更可能です。</p>
+<p>同時に存在できるチェキの枚数（初期設定：1台あたり10枚）は、ブースごとに変更できます。</p>
 <ol>
-  <li>Unityのメニューから「Tools」→「Ivy Studio」→「ChekiPrint」→「チェキ枚数の設定」を開きます。</li>
-  <li>「Cheki Printer」に <code>PhotoBox</code> &gt; <code>PrintButton</code> を、「Jack Overlay」に <code>JackOverlay</code> を、Hierarchyからドラッグします。</li>
-  <li>枚数を入力して「適用」を押し、完了後にシーンを保存します。</li>
+  <li>Unityのメニューから「Tools」→「Ivy Studio」→「ChekiPrint」→「ブース・チェキ枚数の設定」を開きます。</li>
+  <li>一覧に表示されたブースごとに、「設定する枚数」を入力します。</li>
+  <li>「適用」を押し、完了後にシーンを保存します。</li>
 </ol>
 <div class="shot">
   <img src="images/count-tool.png" alt="チェキ枚数の設定">
 </div>
 <div class="chui">
-  <p><b>21枚以上に設定する場合</b><br>
-  推奨は10枚、動作確認は20枚までです。<br>21枚以上にも設定できますが、チェキ1枚につき約4.5MBのVRAMをインスタンス内の全員の環境で使用するため、枚数に応じて動作が重くなります。21枚以上での動作は保証いたしかねますので、自己責任でご利用ください。</p>
+  <p><b>ワールド内の合計を21枚以上に設定する場合</b><br>
+  推奨は1台あたり10枚、動作確認はワールド内の合計20枚までです。<br>21枚以上にも設定できますが、チェキ1枚につき約4.5MBのVRAMをインスタンス内の全員の環境で使用するため、枚数に応じて動作が重くなります。また、ブースを1台増やすごとに、撮影・合成用のVRAMも増えます。ワールド内の合計21枚以上での動作は保証いたしかねますので、自己責任でご利用ください。</p>
 </div>
 <p class="kome">※枚数を減らした場合、対象外となったチェキは削除されず非表示になります。必要な場合は適宜削除してください。</p>
 
@@ -373,6 +390,13 @@ div.tree td.c { color: #8a776c; white-space: nowrap; }
   <li>連続操作を防ぐため、撮影と印刷は1秒、ロックは0.5秒の間隔をあけないと反応しません。</li>
   <li>負荷軽減のため、カメラの画面はカメラを持っている人の環境でのみ、筐体のプレビュー画面は筐体から約3m以内にいる人の環境でのみ更新されます。</li>
   <li>VRChatのカメラとの連携には、MirrorReflectionレイヤー（18番）を使用しています。</li>
+</ul>
+<p><b>複数台を配置した場合</b></p>
+<ul>
+  <li>撮影・印刷・ロック・チェキの上限枚数・長押しの操作は、ブースごとに独立しています。</li>
+  <li>カメラは、同じブースのポケットにのみセットできます。</li>
+  <li>チェキは、どのブースのゴミ箱に入れても削除できます。</li>
+  <li>VRChatのカメラとの連携は、1台目のブースの <code>JackOverlay</code> が全台分を処理します。2台目以降の <code>JackOverlay</code> は非表示になりますが、表示に戻さないでください。</li>
 </ul>
 
 
@@ -418,6 +442,14 @@ div.tree td.c { color: #8a776c; white-space: nowrap; }
   <p class="q">ブースの大きさを変更したら、撮影範囲がずれた</p>
   <p class="a">PhotoBoxのScaleのX・Y・Zが同じ値になっているか、最上位のChekiPrintのScaleを変更していないかご確認ください。</p>
 </div>
+<div class="qa">
+  <p class="q">複数台を配置したら、別のブースの写真が表示される</p>
+  <p class="a">「ブース・チェキ枚数の設定」で「適用」を押していない可能性があります。ツールを開いて「適用」を押し、シーンを保存してください。</p>
+</div>
+<div class="qa">
+  <p class="q">ブースを削除したら、VRChatのカメラとの連携が動作しなくなった</p>
+  <p class="a">1台目のブースを削除すると、連携を処理するブースがなくなります。「ブース・チェキ枚数の設定」で「適用」を押してください。</p>
+</div>
 <p>上記で解決しない場合は、お問い合わせ先までご連絡ください。</p>
 
 
@@ -449,6 +481,13 @@ div.tree td.c { color: #8a776c; white-space: nowrap; }
 
 <h3>更新履歴</h3>
 <ul>
+  <li>ver.1.1（2026年12月02日<!-- TODO: ver.1.1の公開日 -->）
+    <ul>
+      <li>1つのワールドに複数台のブースを配置できるようにしました</li>
+      <li>設定ツールを「ブース・チェキ枚数の設定」に変更し、ブースごとにチェキの枚数を設定できるようにしました</li>
+      <li>別のブースのゴミ箱でも、チェキを削除できるようにしました</li>
+    </ul>
+  </li>
   <li>ver.1.0（2026年11月14日）　初版公開</li>
 </ul>
 
